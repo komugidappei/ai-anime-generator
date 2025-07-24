@@ -1,103 +1,75 @@
-import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Slider } from "@/components/ui/slider";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="flex flex-col lg:flex-row gap-8 p-4 md:p-8">
+      {/* Left Side: Generation Settings */}
+      <Card className="w-full lg:w-1/3">
+        <CardHeader>
+          <CardTitle>画像生成設定</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="space-y-2">
+            <Label htmlFor="prompt">プロンプト</Label>
+            <Textarea id="prompt" placeholder="かわいいアニメ風の女の子..." className="h-32" />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="negative-prompt">ネガティブプロンプト</Label>
+            <Textarea id="negative-prompt" placeholder="低品質、変な手..." className="h-24" />
+          </div>
+          <div className="space-y-4">
+            <div className="flex justify-between items-center">
+              <Label htmlFor="width">幅</Label>
+              <span>1024</span>
+            </div>
+            <Slider id="width" defaultValue={[1024]} min={512} max={2048} step={64} />
+          </div>
+          <div className="space-y-4">
+            <div className="flex justify-between items-center">
+              <Label htmlFor="height">高さ</Label>
+              <span>1024</span>
+            </div>
+            <Slider id="height" defaultValue={[1024]} min={512} max={2048} step={64} />
+          </div>
+          <div className="space-y-4">
+            <div className="flex justify-between items-center">
+              <Label htmlFor="steps">ステップ数</Label>
+              <span>28</span>
+            </div>
+            <Slider id="steps" defaultValue={[28]} min={10} max={100} step={1} />
+          </div>
+          <div className="space-y-4">
+            <div className="flex justify-between items-center">
+              <Label htmlFor="guidance-scale">ガイダンススケール</Label>
+              <span>7.5</span>
+            </div>
+            <Slider id="guidance-scale" defaultValue={[7.5]} min={1} max={20} step={0.5} />
+          </div>
+          <Button className="w-full" size="lg">
+            生成する
+          </Button>
+        </CardContent>
+      </Card>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Right Side: Image Preview */}
+      <div className="w-full lg:w-2/3 flex flex-col gap-4">
+        <Card className="flex-grow">
+          <CardContent className="p-4 flex items-center justify-center h-full">
+            <div className="w-full h-full bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center">
+              <p className="text-gray-500">ここに生成された画像が表示されます</p>
+            </div>
+          </CardContent>
+        </Card>
+        <div className="flex gap-4">
+          <Button variant="outline" className="w-full">保存</Button>
+          <Button variant="secondary" className="w-full">動画にする (サブスク限定)</Button>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
     </div>
   );
 }
